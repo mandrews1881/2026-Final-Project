@@ -141,15 +141,26 @@ if not os.path.isdir(folder_name):
     sys.exit(f"Error: the folder '{folder_name}' was not found. Please try again.")
 print("Folder name " + folder_name + " found. Continuing.")
 
+#Ensure the case folder the user requests already has a specs document.
 specs_docx_path = f"{folder_name}/specs.docx"
 if not os.path.isfile(specs_docx_path):
     sys.exit(f"Error: The named case folder does not include a specs.docx file. This is needed to check Responsiveness. If there is a specs file please make sure it is named this exactly: 'specs.docx'.")
 print("File name " + specs_docx_path + " found. Continuing.")
 
+#Ensure the case folder the user requests already has a docs folder.
 docs_path = f"{folder_name}/docs"
 if not os.path.isdir(docs_path):
     sys.exit(f"Error: The named case folder does not include a docs folder. This is needed to store the case files. If there is a folder containing the case files please make sure it is named this exactly: 'docs'.")
-print("Folder name " + docs_path + " found. Correct case folder structure confirmed.")
+print("Folder name " + docs_path + " found. Correct case folder structure confirmed. Continuing.")
+
+#Ensure the case folder the user requests does not have a summary file and then create one per the appropriate structure.
+summary_file_path = f"{folder_name}/summary.txt"
+if os.path.isfile(summary_file_path):
+    sys.exit(f"Error: The summary document for the named case folder already exists. If it is inaccurate, it must be deleted manually before proceeding.")
+with open(summary_file_path, "w") as f:
+    f.write("Tag record for " + folder_name + ":\nFile Name | Responsiveness | Responsiveness Reason | Confidentiality | Confidentiality Reason\n")
+print("Summary file " + summary_file_path + " created. Continuing.")
+  
 
 #Where the model is instructed what to do
 tool_called = True
@@ -209,9 +220,29 @@ while tool_called:
             elif function_name == "write_file":
                 path = function_arguments["path"]
                 content = function_arguments["content"]
-                with open(path, "w") as file:
-                    file.write(content)
-                output = f"File written to {path} with content: {content}"
+                #Confirm that the model is writing in the correct summary file. If not, error.
+                model_identified_summary_path = os.path.abspath(path)
+                correct_summary_file_path = os.path.abspath(summary_file_path)
+                if model_identified_summary_path != correct_summary_file_path:
+                    print(f"Error. Model appears to have confused documents and is attempting to write content in the {model_identified_summary_path}.")
+                    output = f"Incorrect file for writing is targeted. Content should be written in {correct_summary_file_path}. Do not request to write in {model_identified_summary_path} again."
+                else:
+                    with open(path, "a") as file:
+                        columns_check = content.strip().split("|")
+                        if len(columns_check) != 5:
+                            output = f"Change is rejected because it does not split into 5 columns."
+                        #Ensure responses for Responsiveness and Confidentiality columns are "Yes" or "No" only.
+                        elif columns_check[1].strip() not in ["Yes", "No"]:
+                            output = f"Change is rejected because response for Responsiveness column is not 'Yes' or 'No'."
+                        elif columns_check[3].strip() not in ["Yes", "No"]:
+                            output = f"Change is rejected because response for Confidentiality column is not 'Yes' or 'No'."
+                        elif columns_check[2].strip() == "":
+                            output = f"Change is rejected because nothing is listed under Responsiveness Reason."
+                        elif columns_check[4].strip() == "":
+                            output = f"Change is rejected because nothing is listed under Confidentiality Reason."
+                        else:
+                            file.write(content)
+                    output = f"Review record written to {path} with content: {content}"
 
             elif function_name == "run_python_file":
                 path = function_arguments["path"]
