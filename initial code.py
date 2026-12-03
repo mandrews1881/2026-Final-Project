@@ -224,25 +224,30 @@ while tool_called:
                 model_identified_summary_path = os.path.abspath(path)
                 correct_summary_file_path = os.path.abspath(summary_file_path)
                 if model_identified_summary_path != correct_summary_file_path:
-                    print(f"Error. Model appears to have confused documents and is attempting to write content in the {model_identified_summary_path}.")
+                    print(f"Error. Model appears to have confused documents and is attempting to write content in {model_identified_summary_path}.")
                     output = f"Incorrect file for writing is targeted. Content should be written in {correct_summary_file_path}. Do not request to write in {model_identified_summary_path} again."
                 else:
-                    with open(path, "a") as file:
-                        columns_check = content.strip().split("|")
-                        if len(columns_check) != 5:
-                            output = f"Change is rejected because it does not split into 5 columns."
-                        #Ensure responses for Responsiveness and Confidentiality columns are "Yes" or "No" only.
-                        elif columns_check[1].strip() not in ["Yes", "No"]:
-                            output = f"Change is rejected because response for Responsiveness column is not 'Yes' or 'No'."
-                        elif columns_check[3].strip() not in ["Yes", "No"]:
-                            output = f"Change is rejected because response for Confidentiality column is not 'Yes' or 'No'."
-                        elif columns_check[2].strip() == "":
-                            output = f"Change is rejected because nothing is listed under Responsiveness Reason."
-                        elif columns_check[4].strip() == "":
-                            output = f"Change is rejected because nothing is listed under Confidentiality Reason."
-                        else:
-                            file.write(content)
-                    output = f"Review record written to {path} with content: {content}"
+                    single_line = content.strip().split("\n")
+                    columns_check = content.strip().split("|")
+                    if len(columns_check) != 5:
+                        output = f"Change is rejected because it is not split into 5 columns separated by '|'."
+                    #Ensure responses for Responsiveness and Confidentiality columns are "Responsive/Confidential" or "Not Responsive/Not Confidential" only.
+                    elif columns_check[1].strip() not in ["Responsive", "Not Responsive"]:
+                        output = f"Change is rejected because response for Responsiveness column is not 'Responsive' or 'Not Responsive'."
+                    elif columns_check[3].strip() not in ["Confidential", "Not Confidential"]:
+                        output = f"Change is rejected because response for Confidentiality column is not 'Confidential' or 'Not Confidential'."
+                    elif columns_check[2].strip() == "":
+                        output = f"Change is rejected because nothing is listed under Responsiveness Reason."
+                    elif columns_check[4].strip() == "":
+                        output = f"Change is rejected because nothing is listed under Confidentiality Reason."
+                    #Ensure only one line is written to the file.
+                    elif len(single_line) != 1:
+                        output = f"Content needs to be in a single line. It is currently: {single_line}"
+                    else:
+                        with open(path, "a") as file:
+                            file.write(content.strip() + "\n")
+                        output = f"Review record written to {path} with content: {content}"
+
 
             elif function_name == "run_python_file":
                 path = function_arguments["path"]
