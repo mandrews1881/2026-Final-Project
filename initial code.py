@@ -1,7 +1,6 @@
 import os
 import sys
 import glob
-import subprocess
 import requests
 from pypdf import PdfReader
 from docx import Document
@@ -14,7 +13,7 @@ read_file_tool_schema = {
     "type": "function",
     "function": {
         "name": "read_file",
-        "description": "Use this when the user wants to read a file.",
+        "description": "Use this to read the specs doc for responsiveness specifications and the case files that will require tagging. Each file can only be read once.",
         "parameters": {
             "type": "object",
             "properties": {
@@ -29,30 +28,15 @@ list_files_schema = {
     "type": "function",
     "function": {
         "name": "list_files",
-        "description": "Use this when the user wants to list files in a specified directory.",
+        "description": "Use this to list the names of the case files in the docs subfolder of whichever folder the user requested.",
         "parameters": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "the path of the directory on which to list the files."}
+                "path": {"type": "string", "description": "the path of the directory from which to list the files, which must be the docs folder inside the user's requested folder."}
             },
-            "required": []
+            "required": ["path"]
 
         }
-    }
-}
-
-run_python_schema = {
-    "type": "function",
-    "function": {
-        "name": "run_python_file",
-        "description": "Use this when the user wants to run a python file",
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "path": {"type": "string", "description": "the path of the python file to run."}
-            },
-            "required": []
-                }
     }
 }
 
@@ -60,13 +44,14 @@ write_file_schema = {
     "type": "function",
     "function": {
         "name": "write_file",
-        "description": "Use this when the user wants to write a file.",
+        "description": "Use this to append one review record per case file only to the summary document, which can only include responses for each of these 5 categories (File Name | Responsiveness | Responsiveness Reason | Confidentiality | Confidentiality Reason), separated by '|'.",
         "parameters": {
             "type": "object",
             "properties": {
-                "path": {"type": "string", "description": "the path to write the new file."},
-                "content": {"type": "string", "description": "the content to be written."}
-            }
+                "path": {"type": "string", "description": "the path to write the summary document."},
+                "content": {"type": "string", "description": "one record line in the required format appended to the summary doc."}
+            },
+            "required": ["path", "content"]
         }
     }
 }
@@ -111,7 +96,7 @@ def read_document(file_path):
 def agent(messages):
     #Start by telling the agent what tools it will be using
     tools = [
-        read_file_tool_schema, list_files_schema, write_file_schema, run_python_schema,
+        read_file_tool_schema, list_files_schema, write_file_schema, 
     ]
 
     #Define the model and how it will communicate with the user
@@ -153,6 +138,18 @@ if not os.path.isdir(docs_path):
     sys.exit(f"Error: The named case folder does not include a docs folder. This is needed to store the case files. If there is a folder containing the case files please make sure it is named this exactly: 'docs'.")
 print("Folder name " + docs_path + " found. Correct case folder structure confirmed. Continuing.")
 
+#Ensure the docs folder has case files to review.
+files_to_list = os.listdir(docs_path) 
+confirmed_files = []
+for file in files_to_list:
+    if not os.path.isfile(f"{docs_path}/{file}"):
+        continue
+    confirmed_files.append(file)
+if len(confirmed_files) == 0:
+    sys.exit(f"Error: There are no case files in the docs folder. Please add the case files and restart.")
+else:
+    file_count = len(confirmed_files)
+
 #Ensure the case folder the user requests does not have a summary file and then create one per the appropriate structure.
 summary_file_path = f"{folder_name}/summary.txt"
 if os.path.isfile(summary_file_path):
@@ -162,17 +159,36 @@ with open(summary_file_path, "w") as f:
 print("Summary file " + summary_file_path + " created. Continuing.")
   
 
-#Where the model is instructed what to do
+#Instructions that tell the Model what to do once the user provides a case folder name
 tool_called = True
 messages = [
    {"role": "user",
-    "content": f"The user has provided {folder_name} which contains {specs_docx_path} and {docs_path}. Start by reading {specs_docx_path} to determine what makes a file Responsive or Not Responsive. Next, review each file in {docs_path} and assign it a Responsive or Not Responsive label based on the contents of {specs_docx_path} and a Confidential or Not Confidential label based on the contents of the file. Each file in {docs_path} must be reviewed exactly once."}
-] #Instructions that tell the Model what to do once the user provides a case folder name
-
-MAX_COUNT = 10
+    "content": f"The user has provided {folder_name} which contains {specs_docx_path} and {docs_path}. " 
+        f"Step 1: Start by reading {specs_docx_path} to determine what makes a file Responsive or Not Responsive. "
+        f"Step 2: List the files in {docs_path} and read each file exactly once. Supported file types are: .txt, .docx, and .pdf. "
+        f"Step 3: After reading each file, write one record line to the summary document {summary_file_path}. "
+        f"Step 4: Ensure each record is written in the exact format of these 5 categories: " 
+        f"'File Name | Responsiveness | Responsiveness Reason | Confidentiality | Confidentiality Reason', separated by '|'. "
+        f"Step 5: File Name should be recorded as the file name only, not the full file path. " 
+        f"Step 6: Responsiveness should be recorded as 'Responsive' or 'Not Responsive' based on the contents of {specs_docx_path}. "
+        f"Step 7: There should be no '|' inside the Responsiveness Reason. "
+        f"Step 8: Confidentiality should be recorded as 'Confidential' if the case file contents include mention of: "
+        f"'confidential', any personal or financial information, or any attorney-client privilege. "
+        f"Step 9: Confidentiality should be recorded as 'Not Confidential' if the case file contents include no mention of: "
+        f"'confidential', any personal or financial information, or any attorney-client privilege. "
+        f"Step 10: There should be no '|' inside the contents of the Confidentiality Reason. "
+        f"Step 11: Once every case file in {docs_path} is recorded, alert the user that you are finished and provide the "
+        f"{summary_file_path} file location for their review. Remind them that the best practice is for human review following model output. "
+        f"Make no further tool calls. "
+        }
+] 
+#Calculate max rounds for timeout using: 2 rounds per document, 1 retry per document, 5 rounds for the spec and the listing and the completion message.
+MAX_COUNT = (file_count * 3) + 5
 current_count = 0
 
-files_already_reviewed = []
+filepaths_already_read = []
+filenames_already_read = []
+files_recorded_in_summarydoc = []
 
 while tool_called:
     message = agent(messages) #previous message is overwritten with current message FROM Ollama
@@ -193,14 +209,17 @@ while tool_called:
 
             #Tell python what to do when the model calls each tool
             if function_name == "list_files":
-                path = "."
-                if "path" in function_arguments:
-                    path = function_arguments["path"]
-                print(f"arguments for list_files: {path}")
-                # Preserve the below in case you need it to list out file names
-                # files = "\n" .join(os.listdir(path))
-                files = glob.glob(f"{path}/*")
-                output = files
+                path = function_arguments["path"]
+                #Check that the model is requesting list contents from the /docs folder in the folder the user requested.
+                model_identified_doc_folder = os.path.abspath(path)
+                correct_doc_folder = os.path.abspath(docs_path)                
+                if model_identified_doc_folder != correct_doc_folder:
+                    print(f"Error. Model appears to have confused folders and is attempting to list the files in {model_identified_doc_folder}, which may or may not exist.")
+                    output = f"Incorrect folder for list-building is targeted. List content should be gathered from {correct_doc_folder}. Do not request to list from {model_identified_doc_folder} again."
+                else:    
+                    print(f"arguments for list_files: {path}")                   
+                    files = glob.glob(f"{path}/*")
+                    output = files
 
             elif function_name == "read_file":
                 path = function_arguments["path"]
@@ -209,12 +228,14 @@ while tool_called:
                 #output = file_content
                 #Adding a guard in case the model calls a file to read that it has already read
                 normalized_path = os.path.abspath(path)
-                if normalized_path in files_already_reviewed:
+                file_name = os.path.basename(path)
+                if normalized_path in filepaths_already_read:
                     print(f"Skip duplicate call for {normalized_path}, it was already read.")
                     output = f"{path} was already read; do not request to read it again."
                 else:
                     print(f"Reading {normalized_path}")
-                    files_already_reviewed.append(normalized_path)
+                    filepaths_already_read.append(normalized_path)
+                    filenames_already_read.append(file_name)
                     output = read_document(path)
                 
             elif function_name == "write_file":
@@ -229,6 +250,7 @@ while tool_called:
                 else:
                     single_line = content.strip().split("\n")
                     columns_check = content.strip().split("|")
+                    file_name_to_record = os.path.basename(columns_check[0].strip())
                     if len(columns_check) != 5:
                         output = f"Change is rejected because it is not split into 5 columns separated by '|'."
                     #Ensure responses for Responsiveness and Confidentiality columns are "Responsive/Confidential" or "Not Responsive/Not Confidential" only.
@@ -243,16 +265,20 @@ while tool_called:
                     #Ensure only one line is written to the file.
                     elif len(single_line) != 1:
                         output = f"Content needs to be in a single line. It is currently: {single_line}"
+                    #Ensure the specs document is not being recorded as a case file.
+                    elif file_name_to_record == os.path.basename(specs_docx_path):
+                        output = f"The case file you are trying to record cannot be the specs document. Please record from the file you have read, not the specs document."
+                    #Ensure the case file has actually been read by the model by checking the filenames_already_read list.
+                    elif file_name_to_record not in filenames_already_read:
+                        output = f"The name of the case file you are trying to record does not appear to have been read. Please read the case file before recording it."
+                    #Ensure the case file has not been recorded previously and is now a duplicate by checking the files_recorded_in_summarydoc list.
+                    elif file_name_to_record in files_recorded_in_summarydoc:
+                        output = f"The name of the case file you are trying to record is already recorded. Please read and record new case files only."
                     else:
                         with open(path, "a") as file:
                             file.write(content.strip() + "\n")
+                        files_recorded_in_summarydoc.append(file_name_to_record)
                         output = f"Review record written to {path} with content: {content}"
-
-
-            elif function_name == "run_python_file":
-                path = function_arguments["path"]
-                result = subprocess.run(["python", path], capture_output = True, text=True)
-                output = f"The output of python {path} is: {result.stdout}"
 
             else:
                 output = f"The requested tool {function_name} does not exist."
@@ -263,16 +289,42 @@ while tool_called:
             }
             messages.append(tool_message) #code files the tool result
     
-    # else:    
-    #     ai_message = {
-    #         "role": message["role"],
-    #         "content": message["content"]
-    #     }
-    #     messages.append(ai_message)
+
     current_count = current_count + 1
     if current_count == MAX_COUNT:
         print("Turn limit reached, closing loop")
         break
+
+#Check that each case file has been accounted for.
+missed_case_files = []
+case_files_list = os.listdir(docs_path)
+
+for file in case_files_list:
+
+    #Skip over anything that is not a file.
+    if not os.path.isfile(f"{docs_path}/{file}"):
+        continue
+
+    #Add missing files to the missed_case_files list.
+    if file not in files_recorded_in_summarydoc:
+        missed_case_files.append(file)
+
+missed_cases = "\n".join(missed_case_files)
+
+#Add a closing to the summary file that notes what files, if any, were missed.
+
+with open (summary_file_path, "a") as f:
+    if len(missed_case_files) != 0:
+        results = f"The following documents were missed during review and subsequently not recorded:\n {missed_cases}. Please review model output for accuracy.\n"
+        f.write(results)
+        print(results)
+    else:   
+        results = "All documents are reviewed and recorded. Please review model output for accuracy.\n"
+        f.write(results)
+        print(results)
+
+    
+
 #last_message = messages[-1]
 #printer(last_message)
 pprint.pprint(messages)
