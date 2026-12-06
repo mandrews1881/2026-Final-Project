@@ -84,9 +84,9 @@ user-repo/                          	← run the program from here
 ├── Case 1/          					← case folder: type this name at the prompt
     ├── specs.docx               	  	← required, named exactly this
     ├── docs/                     	 	← required, named exactly this
-    │   ├── case file 1
-    │   ├── case file 2
-    │   └── case file 3
+    │   ├── case file 001
+    │   ├── case file 002
+    │   └── case file 003
     └── record_audit.txt               	← created BY the program; must NOT exist before a run
     └── summary.txt               		← created BY the program; must NOT exist before a run
 
