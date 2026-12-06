@@ -79,10 +79,16 @@ def read_document(file_path):
       
     elif lowercase_path.endswith(".docx"):
         doc = Document(file_path)
-        paragraph_text = []
+        docx_text = []
         for paragraph in doc.paragraphs:
-            paragraph_text.append(paragraph.text)
-        text = "\n".join(paragraph_text)
+            docx_text.append(paragraph.text)
+        for table in doc.tables:
+            for row in table.rows:
+                cell_text = []
+                for cell in row.cells:
+                    cell_text.append(cell.text)
+                docx_text.append(" ; ".join(cell_text))
+        text = "\n".join(docx_text)
         stripped_text = text.strip()
         if stripped_text == "":
             return f"{file_path} has undetectable text and requires human review."     
@@ -129,7 +135,7 @@ folder_name = input(f"What is the case's folder name? Please ensure the folder c
                     f"a folder named 'docs' which contains the case files before starting. The case files should be numbered with three digits each, "
                     f"such as '001' and '010' or they may not be sorted correctly in the summary document. ")
 if not os.path.isdir(folder_name):
-    sys.exit(f"Error: the folder '{folder_name}' was not found. Please try again.")
+    sys.exit(f"Error: the folder '{folder_name}' was not found. Please try running the program again.")
 print("Folder name " + folder_name + " found. Continuing.")
 
 #Ensure the case folder the user requests already has a specs document.
@@ -162,18 +168,17 @@ if len(confirmed_files) == 0:
 else:
     file_count = len(confirmed_files)
 
-#Ensure the case folder the user requests does not have a record_audit file and then create one per the appropriate structure.
+#Ensure the case folder the user requests does not have a record_audit file or summary file. Create the record_audit file per the appropriate structure.
 record_audit_file_path = f"{folder_name}/record_audit.txt"
+summary_path = f"{folder_name}/summary.txt"
 if os.path.isfile(record_audit_file_path):
     sys.exit(f"Error: The record_audit document for the named case folder already exists. If it is inaccurate, it must be deleted manually before proceeding.")
-with open(record_audit_file_path, "w") as f:
-    f.write("Tag record for " + folder_name + ":\nFile Name | Responsiveness | Responsiveness Reason | Confidentiality | Confidentiality Reason\n")
-print("Record_audit file " + record_audit_file_path + " created. Continuing.")
-
-#Ensure the case folder the user requests does not have a summary file and then create one per the appropriate structure.
-summary_path = f"{folder_name}/summary.txt"
-if os.path.isfile(summary_path):
+elif os.path.isfile(summary_path):
     sys.exit(f"Error: The summary document for the named case folder already exists. If it is inaccurate, it must be deleted manually before proceeding.")
+else:
+    with open(record_audit_file_path, "w") as f:
+        f.write("Tag record for " + folder_name + ":\nFile Name | Responsiveness | Responsiveness Reason | Confidentiality | Confidentiality Reason\n")
+    print("Record_audit file " + record_audit_file_path + " created. Continuing.")
  
 #Instructions that tell the Model what to do once the user provides a case folder name.
 tool_called = True
@@ -188,19 +193,19 @@ messages = [
         f"Step 5: File Name should be recorded as the file name only, not the full file path. " 
         f"Step 6: Responsiveness should be recorded as 'Responsive' or 'Not Responsive' based on the contents of {specs_docx_path}. "
         f"If the contents of the file are relevant to the described investigation in {specs_docx_path} then mark it as 'Responsive'. "
-        f"Step 7: There should be no '|' inside the Responsiveness Reason. Use this field to explain your Responsiveness choice. "
-        f"Step 8: Confidentiality should be recorded as 'Confidential' if the case file contents include mention of: "
-        f"'confidential', any personal or financial information, any trade secrets or legally confidential internal business information, "
-        f"instructions by a party to keep internal, or any attorney-client privilege. Use your judgment based on the subject matter and "
-        f"how it is relevant to those involved. "
-        f"Step 9: Confidentiality should be recorded as 'Not Confidential' if the case file contents include no mention of: "
-        f"'confidential', any personal or financial information, any trade secrets or legally confidential internal business information, "
-        f"instructions by a party to keep internal, or any attorney-client privilege. Use your judgment based on the subject matter and "
-        f"how it is relevant to those involved. "
-        f"Step 10: There should be no '|' inside the contents of the Confidentiality Reason. Use this field to explain "
-        f"why the document was or was not confidential. "
-        f"Step 11: Once every case file in {docs_path} is recorded, alert the user that you are finished and provide the "
-        f"{summary_path} for their review and the {record_audit_file_path} file location for audit. "
+        f"Step 7: There should be no '|' inside the Responsiveness Reason. Use this field to explain your Responsiveness choice. Cite the relevant "
+        f"criteria in {specs_docx_path}. "
+        f"Step 8: Confidentiality should be recorded as 'Confidential' or 'Not Confidential' based on the contents of {specs_docx_path}. "
+        f"If the contents match what is described as 'Confidential' in {specs_docx_path} then mark it as 'Confidential'. "
+        f"If the contents match what is described as 'Not Confidential' then mark it as 'Not Confidential'. Confidentiality should be determined "
+        f"solely on what is in {specs_docx_path} and override general ideas of confidentiality. If the contents match neither the Confidential "
+        f"description nor the Not Confidential description, label it as 'Confidential' and make the Confidentiality reason "
+        f"'Requires human review because it does not match requirements in {specs_docx_path}'. "
+        f"Step 9: There should be no '|' inside the contents of the Confidentiality Reason. Use this field to explain "
+        f"why the document was or was not confidential. Cite the relevant criteria in {specs_docx_path}. "
+        f"Step 10: Once every case file in {docs_path} is recorded, alert the user that you are finished and that your findings will be summarized by "
+        f"the program here: {summary_path} for their review. Do not create summary.txt because the program creates it. Also tell them the "
+        f"audit record is here: {record_audit_file_path}. "
         f"Remind them that the best practice is for human review following model output. "
         f"Make no further tool calls. "
         }
@@ -224,8 +229,7 @@ while tool_called:
     if tool_called:
         print("tool called!")
         tool_calls = message["tool_calls"]
-        #tool_call = tool_calls[0]
-
+        
         for tool_call in tool_calls:
 
             function_name = tool_call["function"]["name"]
@@ -248,10 +252,6 @@ while tool_called:
                     
             elif function_name == "read_file":
                 path = function_arguments["path"]
-                #with open(path, "r") as file:
-                #   file_content = file.read()
-                #output = file_content
-                #Adding a guard in case the model calls a file to read that it has already read or is not on the file list.
                 normalized_path = os.path.abspath(path)
                 file_name = os.path.basename(path)
                 if normalized_path in filepaths_already_read:
@@ -369,9 +369,7 @@ with open(summary_path, "w") as f:
 
     print("summary " + summary_path + " created. Work complete.")
     
-#last_message = messages[-1]
-#printer(last_message)
 pprint.pprint(messages)
-#printer(messages)
+
         
 

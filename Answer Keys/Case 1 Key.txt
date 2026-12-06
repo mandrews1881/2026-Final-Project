@@ -1,0 +1,67 @@
+ANSWER KEY:
+
+Document: SCOOP-001_Email_New_Flavor_Plan.txt
+Responsiveness: Responsive
+Responsiveness Reason: June 2026 discussion of developing Midnight Munchies at Alexandria without approval
+Confidentiality: Not Confidential
+Confidentiality Reason: No recipe ratios, pricing or personal information
+
+Document: SCOOP-002_Midnight_Munchies_Recipe_Card.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Midnight Munchies recipe developed at Alexandria in June 2026
+Confidentiality: Confidential
+Confidentiality Reason: Proprietary recipe and ingredient ratios
+
+Document: SCOOP-003_Alexandria_July_Sales_Report.pdf
+Responsiveness: Responsive
+Responsiveness Reason: July 2026 Alexandria sales including Midnight Munchies
+Confidentiality: Confidential
+Confidentiality Reason: Internal financial data
+
+Document: SCOOP-004_Email_Strawberry_Flavor_Arlington.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: Different flavor at the Arlington storefront
+Confidentiality: Not Confidential
+Confidentiality Reason: Routine business email with no recipe or pricing details
+
+Document: SCOOP-005_Supplier_Agreement_Cocoa_and_Crunch.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Supply of Midnight Munchies ingredients to the Alexandria store, June 2026
+Confidentiality: Confidential
+Confidentiality Reason: Nonpublic supplier contract and negotiated pricing
+
+Document: SCOOP-006_Midnight_Munchies_Flyer_August.pdf
+Responsiveness: Responsive
+Responsiveness Reason: August 2026 marketing of Midnight Munchies in Alexandria
+Confidentiality: Not Confidential
+Confidentiality Reason: Public advertisement
+
+Document: SCOOP-007_Employee_Complaint_Schedule.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Unrelated scheduling dispute
+Confidentiality: Confidential
+Confidentiality Reason: Private employment communication and employee personal information
+
+Document: SCOOP-008_Email_Flavor_Concepts_March.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: March 2026, outside the June 1-August 31 timeframe
+Confidentiality: Confidential
+Confidentiality Reason: Unreleased product strategy
+
+Document: SCOOP-009_Alexandria_Cleaning_Schedule_July.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Routine store operations unrelated to Midnight Munchies
+Confidentiality: Not Confidential
+Confidentiality Reason: Routine cleaning schedule with no recipes, pricing, financial data or personal information
+
+Document: SCOOP-010_Email_Authorization_Question.txt
+Responsiveness: Responsive
+Responsiveness Reason: Corporate discussion of whether Alexandria was authorized to sell Midnight Munchies, August 2026
+Confidentiality: Not Confidential
+Confidentiality Reason: Internal business email discussing the investigation, no protected content
+
+Document: SCOOP-011_Vanilla_Bean_Recipe.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Existing vanilla bean flavor, not Midnight Munchies
+Confidentiality: Confidential
+Confidentiality Reason: Proprietary recipe and ingredient ratios
