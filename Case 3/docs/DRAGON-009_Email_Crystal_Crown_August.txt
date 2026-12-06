@@ -1,0 +1,20 @@
+From:    Victor Lindqvist <vlindqvist@moonstonetoys.example>
+To:      Moonstone Product Team <product@moonstonetoys.example>
+Sent:    Wednesday, August 12, 2026 5:02 PM
+Subject: Crown production files - final changes
+
+Team,
+
+Final changes for the Crystal Crown production files before they go to the
+factory on August 21:
+
+- Sanctum turntable: switch from snap-fit to a center peg to reduce tooling
+  cost ($0.38/unit savings).
+- Remove the Mirror Maze card; replace with "Crystal Storm" (all players
+  discard 1 shard).
+- Box art: final crown illustration approved.
+
+Reminder that the October release is still under negotiation with Dragonfly -
+nothing goes to retail partners until Derek confirms.
+
+Victor

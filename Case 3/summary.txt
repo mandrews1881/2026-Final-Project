@@ -1,0 +1,135 @@
+FINAL REPORT:
+
+Document: DRAGON-001_Email_Game_Board_Design.txt
+Responsiveness: Responsive
+Responsiveness Reason: Board layout design for Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Mentions to keep sketches confidential.
+
+Document: DRAGON-002_Plunder_Bay_Advertisement.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: About Plunder Bay board game
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential info.
+
+Document: DRAGON-003_Crystal_Crown_Instruction_Manual_Draft.docx
+Responsiveness: Responsive
+Responsiveness Reason: Draft rulebook for Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Confidential draft includes rules and design.
+
+Document: DRAGON-004_Email_Moonstone_Plush_Inventory.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: About plush inventory at Hagerstown warehouse
+Confidentiality: Confidential
+Confidentiality Reason: Contains internal business inventory information.
+
+Document: DRAGON-005_Meeting_Minutes_Commercialization_June.docx
+Responsiveness: Responsive
+Responsiveness Reason: Minutes on commercial launch and licensing for Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Contains vendor cost data and private contractual discussions.
+
+Document: DRAGON-006_Public_Social_Post_Collaboration.txt
+Responsiveness: Responsive
+Responsiveness Reason: Teaser post announcing Quest for the Crystal Crown collaboration
+Confidentiality: Not Confidential
+Confidentiality Reason: Public Instagram post.
+
+Document: DRAGON-007_Email_Baltimore_Project_Lantern.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: Discusses Project Lantern not related to Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Email marks internal and contains confidential strategy.
+
+Document: DRAGON-008_Prototype_Playtest_Feedback.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Playtest feedback summary for prototype of Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Internal feedback with confidentiality note.
+
+Document: DRAGON-009_Email_Crystal_Crown_August.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: Production changes for Crystal Crown after responsive period
+Confidentiality: Confidential
+Confidentiality Reason: Internal production memo outside timeframe.
+
+Document: DRAGON-010_Licensing_Proposal_Crystal_Crown.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Licensing proposal for Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Contains confidential financial terms.
+
+Document: DRAGON-011_Lunch_Reimbursement_Frederick.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Expense reimbursement for lunch
+Confidentiality: Confidential
+Confidentiality Reason: Contains employee personal address and expense detail.
+
+Document: DRAGON-012_Crystal_Crown_Product_Description_Public.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Published after June 30, 2026
+Confidentiality: Not Confidential
+Confidentiality Reason: Product launched after the responsive period.
+
+Document: DRAGON-013_Illustration_Brief_Quest_Cards.docx
+Responsiveness: Responsive
+Responsiveness Reason: Art brief for Crystal Crown quest cards
+Confidentiality: Confidential
+Confidentiality Reason: Mentions confidentiality, unreleased content.
+
+Document: DRAGON-014_Press_Release_Collaboration.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Announces joint studio and Crystal Crown project
+Confidentiality: Not Confidential
+Confidentiality Reason: Public press release, no confidential info.
+
+Document: DRAGON-015_Email_Playtest_Room_Booking.txt
+Responsiveness: Responsive
+Responsiveness Reason: Books playtest rooms for Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Contains internal staff names, location, schedule.
+
+Document: DRAGON-016_Community_Playtester_Flyer.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Announces playtest sessions for Crystal Crown
+Confidentiality: Not Confidential
+Confidentiality Reason: Public flyer, no confidential content.
+
+Document: DRAGON-017_Job_Posting_Game_Illustrator.docx
+Responsiveness: Responsive
+Responsiveness Reason: Job posting for illustrator for Crystal Crown
+Confidentiality: Not Confidential
+Confidentiality Reason: Public job ad, no confidential info.
+
+Document: DRAGON-018_Public_Blog_Studio_Diary_May.txt
+Responsiveness: Responsive
+Responsiveness Reason: Blog post about studio progress on Crystal Crown
+Confidentiality: Not Confidential
+Confidentiality Reason: Public blog, no confidential info.
+
+Document: DRAGON-019_Moonstone_Plush_Line_Strategy.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Does not concern Quest for the Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Mentions confidentiality in distribution.
+
+Document: DRAGON-020_Email_Moonstone_Performance_Review.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Relates to employee performance, not Quest for the Crystal Crown
+Confidentiality: Confidential
+Confidentiality Reason: Personal employee info and confidentiality instruction.
+
+Document: DRAGON-021_Gamefest_East_Plunder_Bay_Announcement.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Announces Gamefest East event for Plunder Bay
+Confidentiality: Not Confidential
+Confidentiality Reason: Public announcement
+
+Document: DRAGON-022_Frederick_Studio_Fire_Alarm_Notice.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: Fire alarm test notice for studio
+Confidentiality: Not Confidential
+Confidentiality Reason: Public notice, no confidential info.
+
+All documents are reviewed and recorded. Please review model output for accuracy and check all files for images, as the model cannot detect them and has not accounted them in the record.

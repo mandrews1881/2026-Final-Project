@@ -1,0 +1,24 @@
+Tag record for Case 3:
+File Name | Responsiveness | Responsiveness Reason | Confidentiality | Confidentiality Reason
+DRAGON-021_Gamefest_East_Plunder_Bay_Announcement.docx | Not Responsive | Announces Gamefest East event for Plunder Bay | Not Confidential | Public announcement
+DRAGON-019_Moonstone_Plush_Line_Strategy.pdf | Not Responsive | Does not concern Quest for the Crystal Crown | Confidential | Mentions confidentiality in distribution.
+DRAGON-020_Email_Moonstone_Performance_Review.docx | Not Responsive | Relates to employee performance, not Quest for the Crystal Crown | Confidential | Personal employee info and confidentiality instruction.
+DRAGON-014_Press_Release_Collaboration.pdf | Responsive | Announces joint studio and Crystal Crown project | Not Confidential | Public press release, no confidential info.
+DRAGON-012_Crystal_Crown_Product_Description_Public.docx | Not Responsive | Published after June 30, 2026 | Not Confidential | Product launched after the responsive period.
+DRAGON-004_Email_Moonstone_Plush_Inventory.txt | Not Responsive | About plush inventory at Hagerstown warehouse | Confidential | Contains internal business inventory information.
+DRAGON-002_Plunder_Bay_Advertisement.pdf | Not Responsive | About Plunder Bay board game | Not Confidential | No confidential info.
+DRAGON-013_Illustration_Brief_Quest_Cards.docx | Responsive | Art brief for Crystal Crown quest cards | Confidential | Mentions confidentiality, unreleased content.
+DRAGON-006_Public_Social_Post_Collaboration.txt | Responsive | Teaser post announcing Quest for the Crystal Crown collaboration | Not Confidential | Public Instagram post.
+DRAGON-016_Community_Playtester_Flyer.pdf | Responsive | Announces playtest sessions for Crystal Crown | Not Confidential | Public flyer, no confidential content.
+DRAGON-015_Email_Playtest_Room_Booking.txt | Responsive | Books playtest rooms for Crystal Crown | Confidential | Contains internal staff names, location, schedule.
+DRAGON-010_Licensing_Proposal_Crystal_Crown.pdf | Responsive | Licensing proposal for Crystal Crown | Confidential | Contains confidential financial terms.
+DRAGON-001_Email_Game_Board_Design.txt | Responsive | Board layout design for Crystal Crown | Confidential | Mentions to keep sketches confidential.
+DRAGON-022_Frederick_Studio_Fire_Alarm_Notice.txt | Not Responsive | Fire alarm test notice for studio | Not Confidential | Public notice, no confidential info.
+DRAGON-007_Email_Baltimore_Project_Lantern.txt | Not Responsive | Discusses Project Lantern not related to Crystal Crown | Confidential | Email marks internal and contains confidential strategy.
+DRAGON-017_Job_Posting_Game_Illustrator.docx | Responsive | Job posting for illustrator for Crystal Crown | Not Confidential | Public job ad, no confidential info.
+DRAGON-005_Meeting_Minutes_Commercialization_June.docx | Responsive | Minutes on commercial launch and licensing for Crystal Crown | Confidential | Contains vendor cost data and private contractual discussions.
+DRAGON-018_Public_Blog_Studio_Diary_May.txt | Responsive | Blog post about studio progress on Crystal Crown | Not Confidential | Public blog, no confidential info.
+DRAGON-009_Email_Crystal_Crown_August.txt | Not Responsive | Production changes for Crystal Crown after responsive period | Confidential | Internal production memo outside timeframe.
+DRAGON-011_Lunch_Reimbursement_Frederick.pdf | Not Responsive | Expense reimbursement for lunch | Confidential | Contains employee personal address and expense detail.
+DRAGON-003_Crystal_Crown_Instruction_Manual_Draft.docx | Responsive | Draft rulebook for Crystal Crown | Confidential | Confidential draft includes rules and design.
+DRAGON-008_Prototype_Playtest_Feedback.pdf | Responsive | Playtest feedback summary for prototype of Crystal Crown | Confidential | Internal feedback with confidentiality note.

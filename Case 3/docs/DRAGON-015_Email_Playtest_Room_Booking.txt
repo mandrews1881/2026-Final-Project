@@ -1,0 +1,16 @@
+From:    Chloe Martin <cmartin@moonstonetoys.example>
+To:      Ben Asante <basante@dragonflygames.example>; Olivia Hart <ohart@dragonflygames.example>
+Sent:    Wednesday, April 22, 2026 1:18 PM
+Subject: Room booking for Crown playtests May 4-8
+
+Hi Ben and Olivia,
+
+I've booked the big conference room at the Frederick studio for the Crystal
+Crown playtests May 4-8, 10 AM to 4 PM each day. I'll set up two tables so we
+can run sessions in parallel.
+
+Can each of you send me two or three testers from your team by next Wednesday?
+I'll order lunch for the testers each day.
+
+Thanks,
+Chloe

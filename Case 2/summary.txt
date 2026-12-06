@@ -1,0 +1,135 @@
+FINAL REPORT:
+
+Document: PUMPKIN-001_Email_Patrol_Assignments.txt
+Responsiveness: Responsive
+Responsiveness Reason: Internal assignment list for operation
+Confidentiality: Confidential
+Confidentiality Reason: Contains names, officer assignments, marked as sensitive
+
+Document: PUMPKIN-002_Autumn_Festival_Public_Schedule.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Not related to police operation
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content or personal data
+
+Document: PUMPKIN-003_Incident_Report_Stolen_Merchandise.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Incident report of theft at festival under operation
+Confidentiality: Confidential
+Confidentiality Reason: Contains personal info: victim and suspect details
+
+Document: PUMPKIN-004_Vacation_Schedule_November.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: No relation to operation
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content
+
+Document: PUMPKIN-005_Email_Gate_C_Restricted_Entrance.txt
+Responsiveness: Responsive
+Responsiveness Reason: Internal communication regarding gate operation during festival
+Confidentiality: Confidential
+Confidentiality Reason: Contains names and operational details; duty-sensitive
+
+Document: PUMPKIN-006_Festival_Committee_Social_Post_Thank_You.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Non-police communication
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content
+
+Document: PUMPKIN-007_Burglary_Report_September.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Incident outside festival dates
+Confidentiality: Confidential
+Confidentiality Reason: Contains personal data, investigative report not for public release
+
+Document: PUMPKIN-008_Witness_Statement_Theresa_Gaines.docx
+Responsiveness: Responsive
+Responsiveness Reason: Witness statement for incident at festival
+Confidentiality: Confidential
+Confidentiality Reason: Personal info included
+
+Document: PUMPKIN-009_Training_Traffic_Management_Presentation.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Training material unrelated to operation
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content
+
+Document: PUMPKIN-010_Email_Final_Deployment_Report.txt
+Responsiveness: Responsive
+Responsiveness Reason: Internal final deployment report email
+Confidentiality: Confidential
+Confidentiality Reason: Contains officer names and internal details
+
+Document: PUMPKIN-011_Report_Lost_Dog_Festival.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Officer report of lost dog during operation
+Confidentiality: Confidential
+Confidentiality Reason: Contains personal data (owner, finder) and incident details
+
+Document: PUMPKIN-012_Email_Harlow_Springs_Festival_Operation.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: Non-festival operation
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content
+
+Document: PUMPKIN-013_Press_Release_Festival_Safety.pdf
+Responsiveness: Responsive
+Responsiveness Reason: Press release about police presence at festival
+Confidentiality: Not Confidential
+Confidentiality Reason: No personal data
+
+Document: PUMPKIN-014_Public_Traffic_Parking_Advisory.txt
+Responsiveness: Responsive
+Responsiveness Reason: Public traffic advisory during festival
+Confidentiality: Not Confidential
+Confidentiality Reason: No personal info
+
+Document: PUMPKIN-015_News_Release_Festival_Wrap_Up.docx
+Responsiveness: Responsive
+Responsiveness Reason: Public communication about police operation at festival
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content or personal data
+
+Document: PUMPKIN-016_Email_Festival_Director_Feedback.txt
+Responsiveness: Responsive
+Responsiveness Reason: Email communication about festival operations
+Confidentiality: Not Confidential
+Confidentiality Reason: No personal data
+
+Document: PUMPKIN-017_Public_Post_Lost_and_Found.txt
+Responsiveness: Responsive
+Responsiveness Reason: Public post announcing lost & found, operation context
+Confidentiality: Not Confidential
+Confidentiality Reason: Public information, no personal data
+
+Document: PUMPKIN-018_Personnel_Memo_Secondary_Employment.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Not festival operation
+Confidentiality: Confidential
+Confidentiality Reason: Personnel file info
+
+Document: PUMPKIN-019_Investigative_Summary_Vehicle_Theft.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: Unrelated to festival operation dates and location
+Confidentiality: Confidential
+Confidentiality Reason: Contains confidential informant info, personal data, and law enforcement sensitive designation
+
+Document: PUMPKIN-020_Winter_Lights_Parade_Notice.pdf
+Responsiveness: Not Responsive
+Responsiveness Reason: Not related to festival
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content
+
+Document: PUMPKIN-021_Email_Breakroom_Coffee_Machine.txt
+Responsiveness: Not Responsive
+Responsiveness Reason: Not related to police operation
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content or personal data
+
+Document: PUMPKIN-022_Community_Safety_Newsletter_September.docx
+Responsiveness: Not Responsive
+Responsiveness Reason: No relation to operation
+Confidentiality: Not Confidential
+Confidentiality Reason: No confidential content
+
+All documents are reviewed and recorded. Please review model output for accuracy and check all files for images, as the model cannot detect them and has not accounted them in the record.
