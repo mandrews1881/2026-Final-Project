@@ -73,7 +73,7 @@ Appendix B
 
 
 
-Here is a visual breakdown (created by AI) of the required folder structure that the program checks for:
+Here is a visual breakdown (created by AI, view in codespacdes) of the required folder structure that the program checks for:
 
 user-repo/                          	← run the program from here
 ├── review_agent.py                 	← python code file
